@@ -367,6 +367,8 @@ device_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 
 ## 🛠️ Installation
 
+If a previously working integration reports an authentication error, [check the API connections first](#common-issues).
+
 ### ⚠️ Important: Clean Installation Required
 
 **Before installing this new version, you must remove the existing Gardena Smart System integration:**
@@ -384,15 +386,16 @@ device_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
 3. Go to **Configuration** > **Integrations**
 4. Click **+ Add Integration**
 5. Search for **Gardena Smart System**
-6. Enter your API credentials
+6. Enter the [API credentials](#configuration) for your application.
 
 ### Configuration
 
-You will need:
-- **Client ID** : Your Gardena application key
-- **Client Secret** : Your Gardena application secret
-
-These credentials can be obtained through the [Gardena Developer Portal](https://developer.husqvarnagroup.cloud/).
+1. Sign in to the [Husqvarna Developer Portal](https://developer.husqvarnagroup.cloud/apps) with the same account you use for the GARDENA smart App.
+2. Under **My Applications**, open the application you use for Home Assistant or create one if needed.
+3. Check that **Connected APIs** lists both APIs below. Use **Connect new API** to add each missing connection.
+   - **Authentication API** issues access tokens.
+   - **GARDENA smart system API** provides access to your gardens and devices.
+4. In Home Assistant, enter the **Application key** as the **Client ID** and the **Application secret** as the **Client Secret**. Keep both values private.
 
 ## 🔧 Technical Architecture
 
@@ -484,8 +487,11 @@ This is a **complete reimplementation** and requires a full migration:
 ### Common Issues
 
 **Authentication Error**
-- Check your API credentials
-- Make sure your account has access to the v2 API
+
+Check [both API connections](#configuration) for the application matching your Client ID, even if the GARDENA smart App still works. If you reconnect an API, reload the integration or retry setup with the same credentials.
+
+- If `GET /v2/locations` returns `401 Unauthorized`, check access to the **GARDENA smart system API**. A successful token request alone does not confirm access to garden data.
+- If the token request returns HTTP `400` with `invalid_client`, check that the Client ID and current Client Secret belong to the same application. To update them, select **⋮ › Reconfigure** on the existing integration entry in Home Assistant.
 
 **No Devices Detected**
 - Check that your devices are connected to the Smart System
